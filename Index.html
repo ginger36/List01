@@ -72,18 +72,23 @@
             border-bottom: 2px solid #F3E5AB;
         }
 
-        /* App Shell Frame (Like Mobile App Reference) */
+        /* App Shell Frame */
         .app-shell {
-            background: rgba(255, 253, 248, 0.96);
-            border: 2.5px solid #F3E5AB;
-            border-radius: 36px;
+            background: linear-gradient(180deg, rgba(255, 251, 252, 0.98) 0%, rgba(255, 248, 240, 0.97) 100%);
+            border: 3px solid #F7D4DC;
+            border-radius: 38px;
             box-shadow: 
-                0 20px 50px -12px rgba(139, 21, 40, 0.18),
-                0 0 0 6px rgba(255, 255, 255, 0.8);
-            overflow: hidden;
+                0 22px 55px -12px rgba(185, 28, 60, 0.22),
+                0 0 0 6px rgba(255, 255, 255, 0.88),
+                0 0 0 9px rgba(247, 212, 220, 0.45);
+            overflow: visible;
+            position: relative;
+        }
+        .app-shell .candy-stripe-bar {
+            border-radius: 34px 34px 0 0;
         }
 
-        /* Top Pill Header Bar (Matching Reference) */
+        /* Top Pill Header Bar */
         .top-pill-header {
             background: linear-gradient(135deg, #B82942 0%, #821327 55%, #5C0B1B 100%);
             border: 2.5px solid #FFFFFF;
@@ -107,7 +112,7 @@
             pointer-events: none;
         }
 
-        /* Banner Card (Green to Berry Gradient Matching Reference) */
+        /* Banner Card */
         .hero-banner-glossy {
             background: linear-gradient(115deg, #165B33 0%, #1F4E46 38%, #6D1B30 76%, #821327 100%);
             border: 3px solid #FFFFFF;
@@ -127,7 +132,7 @@
             pointer-events: none;
         }
 
-        /* Big Berry Action Tiles (Matching Reference) */
+        /* Big Berry Action Tiles */
         .berry-tile {
             background: linear-gradient(180deg, #C73A54 0%, #8A152B 58%, #5D0B1B 100%);
             border: 2.5px solid #FFFFFF;
@@ -236,7 +241,7 @@
             100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
         }
 
-        /* Glossy Cards - Layered Border & Soft Shadow */
+        /* Glossy Cards */
         .glossy-card {
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 240, 0.94) 100%);
             border: 2px solid #F3E5AB;
@@ -458,23 +463,6 @@
             filter: drop-shadow(0 2px 3px rgba(138, 21, 43, 0.12));
         }
 
-        /* Soft Candy Glow on App Shell */
-        .app-shell {
-            background: linear-gradient(180deg, rgba(255, 251, 252, 0.98) 0%, rgba(255, 248, 240, 0.97) 100%);
-            border: 3px solid #F7D4DC;
-            border-radius: 38px;
-            box-shadow: 
-                0 22px 55px -12px rgba(185, 28, 60, 0.22),
-                0 0 0 6px rgba(255, 255, 255, 0.88),
-                0 0 0 9px rgba(247, 212, 220, 0.45);
-            overflow: visible;
-            position: relative;
-        }
-        .app-shell .candy-stripe-bar {
-            border-radius: 34px 34px 0 0;
-        }
-
-        /* Cute Card Header Divider */
         .cute-divider {
             display: flex;
             align-items: center;
@@ -494,7 +482,7 @@
             border-radius: 2px;
         }
 
-        /* Cute Butter Bear Companion (Floating up & down) */
+        /* Cute Butter Bear Companion */
         .bear-companion {
             position: fixed;
             bottom: 18px;
@@ -620,7 +608,7 @@
                     </div>
                 </header>
 
-                <!-- Main Navigation (2 Primary Menus Only + Admin Auth Status) -->
+                <!-- Main Navigation -->
                 <nav class="flex flex-wrap justify-center items-center gap-2">
                     <button id="nav-home-btn" onclick="switchPage('home')" class="py-2 px-5 rounded-full font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 pill-btn-active">
                         <span>✦</span>
@@ -640,7 +628,7 @@
                 <!-- ==================== PAGE 1: HOME ==================== -->
                 <main id="page-home" class="space-y-4">
 
-                    <!-- Hero Banner Card (Matching Reference) -->
+                    <!-- Hero Banner Card -->
                     <div class="hero-banner-glossy p-5 text-center text-white">
                         <div class="sparkle-dot top-2.5 left-3">✨</div>
                         <div class="sparkle-dot top-2.5 right-3" style="animation-delay:0.8s">❄️</div>
@@ -665,7 +653,7 @@
                         <span>🎀 เมนูลัดสุดน่ารัก 🎀</span>
                     </div>
 
-                    <!-- 2 Quick Action Berry Tiles (Matching Reference) -->
+                    <!-- 2 Quick Action Berry Tiles -->
                     <div class="grid grid-cols-2 gap-3">
                         <button type="button" onclick="scrollToSummary()" class="berry-tile py-4 px-3 text-center">
                             <div class="text-[11px] opacity-85 mb-0.5">✦ ✦</div>
@@ -679,7 +667,7 @@
                         </button>
                     </div>
 
-                    <!-- Full-Width Highlight Pill CTA (Matching Reference) -->
+                    <!-- Full-Width Highlight Pill CTA -->
                     <button type="button" onclick="handleHomeAddCta()" class="berry-tile w-full py-3 px-4 rounded-full text-center flex items-center justify-center gap-2 text-sm sm:text-base font-bold font-cute">
                         <span>★</span>
                         <span>เพิ่มรายการสินค้าใหม่ กดตรงนี้</span>
@@ -800,7 +788,7 @@
                 <!-- ==================== PAGE 2: ADMIN DASHBOARD ==================== -->
                 <main id="page-admin" class="hidden space-y-5">
 
-                    <!-- Admin Login Gate (Shown when not logged in as admin) -->
+                    <!-- Admin Login Gate -->
                     <section id="admin-login-gate" class="glossy-card p-5 sm:p-6 space-y-4">
                         <div class="text-center">
                             <div class="text-4xl mb-1">🎅</div>
@@ -828,7 +816,7 @@
                         <div id="admin-auth-status" class="hidden text-center text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl p-3"></div>
                     </section>
 
-                    <!-- Admin Panel (Visible only after authenticated + is_admin()) -->
+                    <!-- Admin Panel -->
                     <div id="admin-panel-content" class="hidden space-y-5">
                         <!-- Admin Header -->
                         <header class="glossy-card p-5 text-center relative">
@@ -839,7 +827,7 @@
                             </h1>
                             <p id="admin-session-email" class="text-xs text-gray-600 mt-1">จัดการประวัติการซื้อ ตั้งค่าเว็บไซต์ และจัดการหน่วยสินค้าได้ในที่เดียว</p>
 
-                            <!-- 3 Sub Tabs inside Admin Dashboard -->
+                            <!-- 3 Sub Tabs -->
                             <div class="flex flex-wrap justify-center gap-2 mt-4">
                                 <button id="tab-btn-history" onclick="switchAdminTab('history')" class="tab-active py-2 px-4 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
                                     <span>📊</span> ภาพรวมและประวัติการซื้อ
@@ -853,9 +841,8 @@
                             </div>
                         </header>
 
-                        <!-- ADMIN TAB 4.1: OVERVIEW & HISTORY -->
+                        <!-- ADMIN TAB 1: OVERVIEW & HISTORY -->
                         <section id="admin-tab-history" class="space-y-5">
-                            <!-- Overall Stats -->
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="glossy-card p-3.5 text-center">
                                     <div class="text-2xl mb-1">🛍️</div>
@@ -879,7 +866,6 @@
                                 </div>
                             </div>
 
-                            <!-- Filters, Search & Add Backdated Item -->
                             <div class="glossy-card p-5 space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-xmas-gold/50 pb-3">
                                     <h2 class="text-lg font-bold text-xmas-green font-cute flex items-center gap-2">
@@ -891,7 +877,6 @@
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-hidden">
-                                    <!-- Period Filter -->
                                     <div class="min-w-0">
                                         <label class="block text-xs font-semibold text-gray-600 mb-1">ช่วงเวลา</label>
                                         <select id="admin-filter-period" onchange="renderAdminHistory()" class="glossy-input w-full min-w-0 px-3 py-2 text-sm bg-white h-10">
@@ -901,19 +886,16 @@
                                             <option value="month">รายเดือน (เดือนของวันที่เลือก)</option>
                                         </select>
                                     </div>
-                                    <!-- Specific Date Picker -->
                                     <div class="min-w-0">
                                         <label class="block text-xs font-semibold text-gray-600 mb-1">เลือกวันที่</label>
                                         <input type="date" id="admin-filter-date" onchange="renderAdminHistory()" class="glossy-input w-full min-w-0 px-3 py-2 text-sm h-10">
                                     </div>
-                                    <!-- Search Keyword -->
                                     <div class="min-w-0 sm:col-span-2">
                                         <label class="block text-xs font-semibold text-gray-600 mb-1">ค้นหาชื่อสินค้า</label>
                                         <input type="text" id="admin-search-input" oninput="renderAdminHistory()" placeholder="พิมพ์ชื่อสินค้าที่ต้องการค้นหา..." class="glossy-input w-full min-w-0 px-3 py-2 text-sm h-10">
                                     </div>
                                 </div>
 
-                                <!-- Filtered Summary Banner -->
                                 <div class="flex flex-wrap items-center justify-between gap-2 bg-xmas-creamDark/70 border border-xmas-gold/50 rounded-2xl px-4 py-2.5 text-sm">
                                     <span class="font-medium text-xmas-greenDark">
                                         ผลลัพธ์ที่แสดง: <strong id="admin-filtered-entries" class="text-xmas-red">0</strong> รายการ | รวม <strong id="admin-filtered-qty" class="text-xmas-green">0</strong> หน่วย
@@ -923,14 +905,13 @@
                                     </button>
                                 </div>
 
-                                <!-- Grouped by Date List -->
                                 <div id="admin-history-container" class="space-y-4">
                                     <!-- Rendered by JS -->
                                 </div>
                             </div>
                         </section>
 
-                        <!-- ADMIN TAB 4.2: SETTINGS & PROFILE -->
+                        <!-- ADMIN TAB 2: SETTINGS & PROFILE -->
                         <section id="admin-tab-settings" class="hidden">
                             <div class="glossy-card p-5 sm:p-7 max-w-2xl mx-auto">
                                 <h2 class="text-xl font-bold text-xmas-red font-cute flex items-center gap-2 border-b-2 border-dashed border-xmas-gold/50 pb-3 mb-5">
@@ -938,18 +919,17 @@
                                 </h2>
 
                                 <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-5">
-                                    <!-- Profile Upload & Compression -->
                                     <div class="flex flex-col sm:flex-row items-center gap-4 bg-xmas-creamDark/60 p-4 rounded-2xl border border-xmas-gold/40">
                                         <div class="profile-frame shrink-0">
                                             <img id="settings-profile-preview" src="" alt="ตัวอย่างโปรไฟล์" class="w-24 h-24 rounded-full object-cover bg-white">
                                         </div>
                                         <div class="text-center sm:text-left space-y-2 flex-1">
                                             <div class="font-semibold text-xmas-greenDark text-sm">รูปโปรไฟล์ / ภาพตกแต่งเว็บไซต์</div>
-                                            <p class="text-xs text-gray-500">เลือกไฟล์รูปภาพจากเครื่อง ระบบจะบีบอัดและอัปโหลดขึ้น Supabase Storage อัตโนมัติ</p>
+                                            <p class="text-xs text-gray-500">เลือกไฟล์ JPG, PNG หรือ WebP (ไม่เกิน 5 MB) ระบบจะบีบอัดและอัปโหลดขึ้น Supabase Storage อัตโนมัติ</p>
                                             <div class="flex flex-wrap justify-center sm:justify-start gap-2">
                                                 <label class="btn-glossy btn-xmas-green px-4 py-2 rounded-xl text-xs cursor-pointer inline-flex items-center gap-1.5">
                                                     <i class="fa-solid fa-image"></i> เลือกรูปภาพจากเครื่อง
-                                                    <input type="file" id="settings-profile-input" accept="image/*" class="hidden" onchange="handleProfileImageSelect(event)">
+                                                    <input type="file" id="settings-profile-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleProfileImageSelect(event)">
                                                 </label>
                                                 <button type="button" onclick="resetDefaultProfileImage()" class="btn-glossy btn-xmas-cream px-3 py-2 rounded-xl text-xs">
                                                     ใช้รูปเริ่มต้น
@@ -958,19 +938,16 @@
                                         </div>
                                     </div>
 
-                                    <!-- Site Name -->
                                     <div>
                                         <label class="block text-sm font-semibold text-xmas-greenDark mb-1">ชื่อเว็บไซต์</label>
                                         <input type="text" id="set-site-title" required class="glossy-input w-full px-3.5 py-2.5 text-sm sm:text-base">
                                     </div>
 
-                                    <!-- Welcome Message -->
                                     <div>
                                         <label class="block text-sm font-semibold text-xmas-greenDark mb-1">ข้อความต้อนรับ</label>
                                         <textarea id="set-welcome-msg" rows="2" required class="glossy-input w-full px-3.5 py-2.5 text-sm sm:text-base"></textarea>
                                     </div>
 
-                                    <!-- Navigation Menu Names -->
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label class="block text-sm font-semibold text-xmas-greenDark mb-1">ชื่อเมนูหลัก 1</label>
@@ -982,7 +959,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Section Headings -->
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
                                             <label class="block text-sm font-semibold text-xmas-greenDark mb-1">หัวข้อส่วนฟอร์มเพิ่มสินค้า</label>
@@ -1003,7 +979,7 @@
                             </div>
                         </section>
 
-                        <!-- ADMIN TAB 4.3: UNITS MANAGEMENT -->
+                        <!-- ADMIN TAB 3: UNITS MANAGEMENT -->
                         <section id="admin-tab-units" class="hidden">
                             <div class="glossy-card p-5 sm:p-7 max-w-2xl mx-auto space-y-5">
                                 <div class="border-b-2 border-dashed border-xmas-gold/50 pb-3">
@@ -1015,7 +991,6 @@
                                     </p>
                                 </div>
 
-                                <!-- Add New Unit Form -->
                                 <form onsubmit="addUnit(event)" class="flex gap-2">
                                     <input type="text" id="new-unit-name" required placeholder="พิมพ์ชื่อหน่วยใหม่ เช่น ชุด, คู่, กระป๋อง" class="glossy-input flex-1 px-4 py-2.5 text-sm sm:text-base">
                                     <button type="submit" class="btn-glossy btn-xmas-green px-5 py-2.5 rounded-2xl text-sm whitespace-nowrap flex items-center gap-1.5">
@@ -1023,7 +998,6 @@
                                     </button>
                                 </form>
 
-                                <!-- Units List -->
                                 <div id="units-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <!-- Rendered by JS -->
                                 </div>
@@ -1036,9 +1010,9 @@
                 <footer class="text-center mt-6 pb-2 text-[11px] text-[#8A152B]/70 font-medium">
                     🎄 Christmas Cute Glossy • เชื่อมต่อ Supabase Database &amp; Storage ❄️
                 </footer>
-            </div> <!-- End inner padding -->
-        </div> <!-- End app-shell -->
-    </div> <!-- End Main Container -->
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== MODAL: ADD/EDIT ITEM ==================== -->
     <div id="item-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -1114,7 +1088,7 @@
     <!-- Toast Notification Container -->
     <div id="toast-container"></div>
 
-    <!-- Cute Walking Butter Bear Companion with Thought Bubble -->
+    <!-- Cute Walking Butter Bear Companion -->
     <div class="bear-companion" onclick="cycleBearMessage()" title="กดที่น้องหมีเพื่อเปลี่ยนข้อความทักทาย">
         <div id="bear-bubble" class="bear-thought-bubble font-cute">
             มาแย้วหย๋อ 🎄✨
@@ -1254,6 +1228,11 @@
             }, 2800);
         }
 
+        function handleSafeError(userMessage, error) {
+            if (error) console.error('[App Error]', userMessage, error);
+            showToast(userMessage, 'error');
+        }
+
         function openConfirmModal(title, msg, onConfirm) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-msg').textContent = msg;
@@ -1357,7 +1336,7 @@
             btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>เข้าสู่ระบบแอดมิน</span>';
 
             if (error) {
-                showToast('เข้าสู่ระบบไม่สำเร็จ: ' + error.message, 'error');
+                handleSafeError('อีเมลหรือรหัสผ่านไม่ถูกต้อง', error);
                 return;
             }
 
@@ -1549,10 +1528,20 @@
         function handleProfileImageSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast('กรุณาเลือกไฟล์รูปภาพเท่านั้น', 'error');
+
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            const maxFileSize = 5 * 1024 * 1024; // 5 MB ก่อนบีบอัด
+            if (!allowedTypes.includes(file.type)) {
+                showToast('รองรับเฉพาะไฟล์รูปภาพ JPG, PNG หรือ WebP เท่านั้น', 'error');
+                event.target.value = '';
                 return;
             }
+            if (file.size > maxFileSize) {
+                showToast('ไฟล์รูปภาพมีขนาดใหญ่เกินไป (จำกัดไม่เกิน 5 MB)', 'error');
+                event.target.value = '';
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -1612,7 +1601,7 @@
 
                 if (uploadError) {
                     btn.disabled = false;
-                    showToast('อัปโหลดรูปโปรไฟล์ไม่สำเร็จ: ' + uploadError.message, 'error');
+                    handleSafeError('อัปโหลดรูปโปรไฟล์ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', uploadError);
                     return;
                 }
                 profilePath = filePath;
@@ -1638,7 +1627,7 @@
             btn.disabled = false;
 
             if (error) {
-                showToast('บันทึกการตั้งค่าไม่สำเร็จ: ' + error.message, 'error');
+                handleSafeError('บันทึกการตั้งค่าไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                 return;
             }
 
@@ -1681,6 +1670,7 @@
                 return;
             }
             appState.units.forEach(unit => {
+                const safeId = escapeHtml(unit.id);
                 const div = document.createElement('div');
                 div.className = 'glossy-item p-3 flex items-center justify-between gap-2';
                 div.innerHTML = `
@@ -1689,10 +1679,10 @@
                         <span>${escapeHtml(unit.name)}</span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="openEditUnitModal('${unit.id}')" class="btn-glossy btn-xmas-gold w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="แก้ไข">
+                        <button onclick="openEditUnitModal('${safeId}')" class="btn-glossy btn-xmas-gold w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="แก้ไข">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <button onclick="deleteUnit('${unit.id}')" class="btn-glossy btn-xmas-red w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="ลบ">
+                        <button onclick="deleteUnit('${safeId}')" class="btn-glossy btn-xmas-red w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="ลบ">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -1715,7 +1705,7 @@
                 .insert({ name, sort_order: nextOrder });
 
             if (error) {
-                showToast('เพิ่มหน่วยไม่สำเร็จ: ' + error.message, 'error');
+                handleSafeError('เพิ่มหน่วยไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                 return;
             }
 
@@ -1754,7 +1744,7 @@
                 .eq('id', id);
 
             if (error) {
-                showToast('แก้ไขหน่วยไม่สำเร็จ: ' + error.message, 'error');
+                handleSafeError('แก้ไขหน่วยไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                 return;
             }
 
@@ -1778,7 +1768,7 @@
                 async () => {
                     const { error } = await supabaseClient.from('units').delete().eq('id', unitId);
                     if (error) {
-                        showToast('ลบหน่วยไม่สำเร็จ: ' + error.message, 'error');
+                        handleSafeError('ลบหน่วยไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                         return;
                     }
                     await fetchAllData();
@@ -1829,7 +1819,7 @@
                     .eq('id', editId);
 
                 if (error) {
-                    showToast('แก้ไขรายการไม่สำเร็จ: ' + error.message, 'error');
+                    handleSafeError('แก้ไขรายการไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                     return;
                 }
                 cancelHomeEdit();
@@ -1847,7 +1837,7 @@
                     });
 
                 if (error) {
-                    showToast('เพิ่มรายการไม่สำเร็จ: ' + error.message, 'error');
+                    handleSafeError('เพิ่มรายการไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                     return;
                 }
                 document.getElementById('home-name').value = '';
@@ -1900,7 +1890,7 @@
                 .eq('id', id);
 
             if (error) {
-                showToast('ปรับจำนวนไม่สำเร็จ: ' + error.message, 'error');
+                handleSafeError('ปรับจำนวนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                 return;
             }
             await fetchAllData();
@@ -1917,7 +1907,7 @@
                 async () => {
                     const { error } = await supabaseClient.from('shopping_items').delete().eq('id', id);
                     if (error) {
-                        showToast('ลบรายการไม่สำเร็จ: ' + error.message, 'error');
+                        handleSafeError('ลบรายการไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                         return;
                     }
                     if (document.getElementById('home-edit-id').value === id) {
@@ -1955,17 +1945,18 @@
             }
 
             itemsForDate.forEach((item, index) => {
+                const safeId = escapeHtml(item.id);
                 const card = document.createElement('div');
                 card.className = 'glossy-item p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                 const actionButtons = authState.isAdmin ? `
                     <div class="flex items-center justify-end gap-1.5 shrink-0">
-                        <button onclick="changeItemQty('${item.id}', -1)" class="btn-glossy btn-xmas-cream w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm" title="ลดจำนวน">−</button>
-                        <span class="min-w-[28px] text-center font-bold text-xmas-red text-sm">${item.qty}</span>
-                        <button onclick="changeItemQty('${item.id}', 1)" class="btn-glossy btn-xmas-cream w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm" title="เพิ่มจำนวน">+</button>
-                        <button onclick="startHomeEdit('${item.id}')" class="btn-glossy btn-xmas-gold w-8 h-8 rounded-xl flex items-center justify-center text-xs ml-1" title="แก้ไข">
+                        <button onclick="changeItemQty('${safeId}', -1)" class="btn-glossy btn-xmas-cream w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm" title="ลดจำนวน">−</button>
+                        <span class="min-w-[28px] text-center font-bold text-xmas-red text-sm">${escapeHtml(item.qty)}</span>
+                        <button onclick="changeItemQty('${safeId}', 1)" class="btn-glossy btn-xmas-cream w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm" title="เพิ่มจำนวน">+</button>
+                        <button onclick="startHomeEdit('${safeId}')" class="btn-glossy btn-xmas-gold w-8 h-8 rounded-xl flex items-center justify-center text-xs ml-1" title="แก้ไข">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <button onclick="deleteItem('${item.id}')" class="btn-glossy btn-xmas-red w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="ลบ">
+                        <button onclick="deleteItem('${safeId}')" class="btn-glossy btn-xmas-red w-8 h-8 rounded-xl flex items-center justify-center text-xs" title="ลบ">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -2088,6 +2079,7 @@
             const sortedDates = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
 
             sortedDates.forEach(date => {
+                const safeDate = escapeHtml(date);
                 const dayItems = grouped[date];
                 const dayQty = dayItems.reduce((s, i) => s + (parseInt(i.qty, 10) || 0), 0);
 
@@ -2099,12 +2091,14 @@
                             <span class="bg-xmas-red text-white text-xs font-bold px-3 py-1 rounded-full">📅 ${formatThaiDate(date)}</span>
                             <span class="text-xs font-semibold text-xmas-green">${dayItems.length} รายการ (รวม ${dayQty} หน่วย)</span>
                         </div>
-                        <button onclick="copyListForDate('${date}')" class="btn-glossy btn-xmas-gold px-3 py-1 rounded-xl text-xs flex items-center gap-1">
+                        <button onclick="copyListForDate('${safeDate}')" class="btn-glossy btn-xmas-gold px-3 py-1 rounded-xl text-xs flex items-center gap-1">
                             <i class="fa-regular fa-copy"></i> คัดลอกวันนี้
                         </button>
                     </div>
                     <div class="space-y-2">
-                        ${dayItems.map((item, idx) => `
+                        ${dayItems.map((item, idx) => {
+                            const safeItemId = escapeHtml(item.id);
+                            return `
                             <div class="glossy-item p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-7 h-7 rounded-xl bg-xmas-green text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
@@ -2112,23 +2106,24 @@
                                         <div class="font-bold text-gray-800 text-sm">${escapeHtml(item.name)}</div>
                                         <div class="text-xs text-gray-500">
                                             ${item.size ? `ขนาด ${escapeHtml(item.size)} • ` : ''}
-                                            <span class="font-semibold text-xmas-green">${item.qty} ${escapeHtml(item.unit)}</span>
+                                            <span class="font-semibold text-xmas-green">${escapeHtml(item.qty)} ${escapeHtml(item.unit)}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-end gap-1.5 shrink-0">
-                                    <button onclick="changeItemQty('${item.id}', -1)" class="btn-glossy btn-xmas-cream w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs">−</button>
-                                    <span class="min-w-[22px] text-center font-bold text-xmas-red text-xs">${item.qty}</span>
-                                    <button onclick="changeItemQty('${item.id}', 1)" class="btn-glossy btn-xmas-cream w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs">+</button>
-                                    <button onclick="openItemModal('${item.id}')" class="btn-glossy btn-xmas-gold w-7 h-7 rounded-lg flex items-center justify-center text-xs ml-1" title="แก้ไข">
+                                    <button onclick="changeItemQty('${safeItemId}', -1)" class="btn-glossy btn-xmas-cream w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs">−</button>
+                                    <span class="min-w-[22px] text-center font-bold text-xmas-red text-xs">${escapeHtml(item.qty)}</span>
+                                    <button onclick="changeItemQty('${safeItemId}', 1)" class="btn-glossy btn-xmas-cream w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs">+</button>
+                                    <button onclick="openItemModal('${safeItemId}')" class="btn-glossy btn-xmas-gold w-7 h-7 rounded-lg flex items-center justify-center text-xs ml-1" title="แก้ไข">
                                         <i class="fa-solid fa-pen"></i>
                                     </button>
-                                    <button onclick="deleteItem('${item.id}')" class="btn-glossy btn-xmas-red w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="ลบ">
+                                    <button onclick="deleteItem('${safeItemId}')" class="btn-glossy btn-xmas-red w-7 h-7 rounded-lg flex items-center justify-center text-xs" title="ลบ">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
                                 </div>
                             </div>
-                        `).join('')}
+                        `;
+                        }).join('')}
                     </div>
                 `;
                 container.appendChild(groupEl);
@@ -2195,7 +2190,7 @@
                     .eq('id', id);
 
                 if (error) {
-                    showToast('แก้ไขข้อมูลไม่สำเร็จ: ' + error.message, 'error');
+                    handleSafeError('แก้ไขข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                     return;
                 }
                 showToast('แก้ไขข้อมูลรายการเรียบร้อยแล้ว');
@@ -2212,7 +2207,7 @@
                     });
 
                 if (error) {
-                    showToast('เพิ่มรายการย้อนหลังไม่สำเร็จ: ' + error.message, 'error');
+                    handleSafeError('เพิ่มรายการย้อนหลังไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', error);
                     return;
                 }
                 showToast('เพิ่มรายการสินค้าย้อนหลังสำเร็จ');
