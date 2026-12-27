@@ -1279,15 +1279,25 @@
 
         // ==================== AUTH & ADMIN CHECK ====================
         async function refreshAuthSession() {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            authState.session = session;
-            authState.isAdmin = false;
+            try {
+                const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+                if (sessionError) throw sessionError;
 
-            if (session && session.user) {
-                const { data: isAdminRpc, error } = await supabaseClient.rpc('is_admin');
-                if (!error && isAdminRpc === true) {
-                    authState.isAdmin = true;
+                authState.session = session;
+                authState.isAdmin = false;
+
+                if (session && session.user) {
+                    const { data: isAdminRpc, error } = await supabaseClient.rpc('is_admin');
+                    if (error) {
+                        console.error('[Auth Error] is_admin rpc failed:', error);
+                    } else if (isAdminRpc === true) {
+                        authState.isAdmin = true;
+                    }
                 }
+            } catch (err) {
+                console.error('[Auth Error] refreshAuthSession failed:', err);
+                authState.session = null;
+                authState.isAdmin = false;
             }
             updateAuthUI();
         }
@@ -1380,47 +1390,51 @@
         }
 
         async function fetchAllData() {
-            const [settingsRes, unitsRes, itemsRes] = await Promise.all([
-                supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle(),
-                supabaseClient.from('units').select('id, name, sort_order').order('sort_order', { ascending: true }).order('name', { ascending: true }),
-                supabaseClient.from('shopping_items').select('id, purchase_date, name, size_label, quantity, unit_id, unit_name_snapshot, created_at').order('purchase_date', { ascending: false }).order('created_at', { ascending: true })
-            ]);
+            try {
+                const [settingsRes, unitsRes, itemsRes] = await Promise.all([
+                    supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle(),
+                    supabaseClient.from('units').select('id, name, sort_order').order('sort_order', { ascending: true }).order('name', { ascending: true }),
+                    supabaseClient.from('shopping_items').select('id, purchase_date, name, size_label, quantity, unit_id, unit_name_snapshot, created_at').order('purchase_date', { ascending: false }).order('created_at', { ascending: true })
+                ]);
 
-            if (settingsRes.error) {
-                console.error('site_settings error:', settingsRes.error);
-            } else if (settingsRes.data) {
-                const s = settingsRes.data;
-                appState.settings = {
-                    siteTitle: s.site_title || 'Christmas Shopping List',
-                    welcomeMsg: s.welcome_msg || '',
-                    profileImagePath: s.profile_image_path || null,
-                    profileImgUrl: resolveProfileUrl(s.profile_image_path),
-                    navHomeLabel: s.nav_home_label || 'หน้าหลัก',
-                    navAdminLabel: s.nav_admin_label || 'เมนูแอดมิน',
-                    formHeading: s.form_heading || 'เพิ่มรายการสินค้า',
-                    summaryHeading: s.summary_heading || 'สรุปรายการซื้อสินค้า'
-                };
-            }
+                if (settingsRes.error) {
+                    handleSafeError('โหลดการตั้งค่าเว็บไซต์ไม่สำเร็จ', settingsRes.error);
+                } else if (settingsRes.data) {
+                    const s = settingsRes.data;
+                    appState.settings = {
+                        siteTitle: s.site_title || 'Christmas Shopping List',
+                        welcomeMsg: s.welcome_msg || '',
+                        profileImagePath: s.profile_image_path || null,
+                        profileImgUrl: resolveProfileUrl(s.profile_image_path),
+                        navHomeLabel: s.nav_home_label || 'หน้าหลัก',
+                        navAdminLabel: s.nav_admin_label || 'เมนูแอดมิน',
+                        formHeading: s.form_heading || 'เพิ่มรายการสินค้า',
+                        summaryHeading: s.summary_heading || 'สรุปรายการซื้อสินค้า'
+                    };
+                }
 
-            if (unitsRes.error) {
-                console.error('units error:', unitsRes.error);
-            } else {
-                appState.units = unitsRes.data || [];
-            }
+                if (unitsRes.error) {
+                    handleSafeError('โหลดรายการหน่วยสินค้าไม่สำเร็จ', unitsRes.error);
+                } else {
+                    appState.units = unitsRes.data || [];
+                }
 
-            if (itemsRes.error) {
-                console.error('shopping_items error:', itemsRes.error);
-            } else {
-                appState.items = (itemsRes.data || []).map(row => ({
-                    id: row.id,
-                    date: row.purchase_date,
-                    name: row.name,
-                    size: row.size_label || '',
-                    qty: row.quantity,
-                    unitId: row.unit_id,
-                    unit: row.unit_name_snapshot,
-                    createdAt: row.created_at
-                }));
+                if (itemsRes.error) {
+                    handleSafeError('โหลดรายการซื้อสินค้าไม่สำเร็จ', itemsRes.error);
+                } else {
+                    appState.items = (itemsRes.data || []).map(row => ({
+                        id: row.id,
+                        date: row.purchase_date,
+                        name: row.name,
+                        size: row.size_label || '',
+                        qty: row.quantity,
+                        unitId: row.unit_id,
+                        unit: row.unit_name_snapshot,
+                        createdAt: row.created_at
+                    }));
+                }
+            } catch (err) {
+                handleSafeError('เชื่อมต่อฐานข้อมูลไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือสถานะ Supabase', err);
             }
 
             applySettings();
